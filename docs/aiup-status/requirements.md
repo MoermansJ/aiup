@@ -1,6 +1,6 @@
 ---
 feature: aiup-status
-status: approved
+status: draft
 ---
 
 # Requirements: AIUP status hook
@@ -11,9 +11,9 @@ status: approved
 As a reviewer, I want one line per unfinished feature showing the status (draft, approved or finished) of its requirements, use-cases and test-scenarios documents, so that I can tell where any feature stands without opening its files.
 Rationale: the agent must not have to guess, or the reviewer to check manually, which step a feature is on.
 
-### FR-002 Report when no feature is open
-As a reviewer, I want a clear message when no feature folder has unfinished documents, so that I know the process is currently idle and what to do to start one.
-Rationale: answers "are we in a process at all," not just "where in it."
+### FR-002 Report when no feature is open, and warn separately if docs/ itself is missing
+As a reviewer, I want a plain idle message when the docs/ directory exists but has no unfinished feature, and a distinct warning when docs/ does not exist at all, so that a missing directory — wrong working directory, an accidental delete, a routine that was never set up here — is caught instead of looking identical to a deliberately empty, idle project.
+Rationale: answers "are we in a process at all," not just "where in it"; treating a missing directory the same as "nothing to do" would hide the case where the routine itself isn't even wired up for this working directory.
 
 ### FR-003 Validate document structure against its template
 As a reviewer, I want each document checked against the fixed headings of its template, so that a document that drifted from the template (a renamed, removed, reordered or duplicated heading) is caught instead of silently accepted.

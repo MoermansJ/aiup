@@ -1,6 +1,6 @@
 ---
 feature: aiup-status
-status: approved
+status: draft
 ---
 
 # Use cases: AIUP status hook
@@ -27,7 +27,8 @@ FR-001, FR-002, FR-008, FR-009
 5. The agent reads that line and acts on the stated next step.
 
 ### Alternative flows
-- 2a. No docs/ directory exists: the script reports "No open feature" instead of per-feature lines.
+- 2a. The docs/ directory does not exist at all: the script reports a distinct warning naming that docs/ itself is missing, instead of the plain idle message.
+- 2b. The docs/ directory exists but contains no open feature (empty, or every feature finished): the script reports the plain idle message, unchanged from before.
 
 ### Postconditions
 - The agent's next action matches the stated next step.
@@ -35,6 +36,7 @@ FR-001, FR-002, FR-008, FR-009
 ### Business rules
 - BR-001: The report always names exactly one next step per open feature, drawn from the first non-finished document in requirements, use-cases, test-scenarios order. Rationale: ambiguity about "what's next" is what lets an agent drift.
 - BR-002: A feature is excluded from the report once all three documents are status finished. Rationale: keeps the report limited to what needs attention.
+- BR-003: A missing docs/ directory and an empty-but-present docs/ directory produce different messages; only the latter is the plain "No open feature" idle state. Rationale: a missing directory may mean the routine was never set up for this working directory, not that there is simply nothing to do.
 
 ## UC-002 Script flags a document that has drifted from its template
 
@@ -65,8 +67,8 @@ FR-003, FR-004, FR-005
 - Every structural warning is listed by name in the report line for that feature.
 
 ### Business rules
-- BR-003: A heading is "fixed" (checked) only if it contains no `<placeholder>` in the template; placeholder headings like "### FR-001 <short title>" are instance-specific and are not checked for exact text. Rationale: structural validation should not fight actual content, which is expected to vary.
-- BR-004: A heading can be reported as "missing or misplaced" even when present, if it appears before an earlier required heading. Rationale: detects reordering, not just absence.
+- BR-004: A heading is "fixed" (checked) only if it contains no `<placeholder>` in the template; placeholder headings like "### FR-001 <short title>" are instance-specific and are not checked for exact text. Rationale: structural validation should not fight actual content, which is expected to vary.
+- BR-005: A heading can be reported as "missing or misplaced" even when present, if it appears before an earlier required heading. Rationale: detects reordering, not just absence.
 
 ## UC-003 Script escalates on unanswered open questions once a document is approved
 
@@ -94,7 +96,7 @@ FR-006
 - The escalated warning appears in the next report line for that feature.
 
 ### Business rules
-- BR-005: While status is draft, the same count is reported as "to answer before approval," not as an error. Rationale: a draft is allowed open questions; an approved document should not have ignored ones.
+- BR-006: While status is draft, the same count is reported as "to answer before approval," not as an error. Rationale: a draft is allowed open questions; an approved document should not have ignored ones.
 
 ## UC-004 Finished feature drops out of the report
 
@@ -122,7 +124,7 @@ FR-007
 - The feature produces no line and no visible warnings, even if some would otherwise apply.
 
 ### Business rules
-- BR-006: Exclusion requires all three documents in the finished state; two finished and one approved still counts as open. Rationale: "no longer needs attention" is defined strictly, not by majority.
+- BR-007: Exclusion requires all three documents in the finished state; two finished and one approved still counts as open. Rationale: "no longer needs attention" is defined strictly, not by majority.
 
 ## Open questions
 
