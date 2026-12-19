@@ -19,8 +19,4 @@ A lightweight AIUP routine template: a feature skill, a status hook, and referen
 
 ## Code sensors
 
-ast-grep rules live in `.claude/ast-grep/rules/`, one YAML file per rule, with `sgconfig.yml` pointing at that folder.
-
-To add a rule: drop a new `<id>.yml` next to it, and a colocated `<id>.test.mjs` that exercises it directly via `ast-grep scan`, independent of the hook (see `no-comments.test.mjs`). The hook itself (`.claude/hooks/ast-grep-scan/`) needs no changes — it runs whatever's configured.
-
-Like the status hook, this only fires in a session where this repo's `.claude/settings.json` is loaded.
+ast-grep rules live in `.claude/ast-grep/rules/`, one YAML file per rule, with `sgconfig.yml` pointing at that folder. To add a rule: drop a new `<id>.yml` next to it, and a colocated `<id>.test.mjs` that exercises it directly via `ast-grep scan`, independent of the hook (see `no-comments.test.mjs`). The hook itself (`.claude/hooks/ast-grep-scan/`) needs no changes — it runs whatever's configured. Like the status hook, this only fires in a session where this repo's `.claude/settings.json` is loaded.
