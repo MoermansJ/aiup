@@ -3,7 +3,7 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "node .claude/scripts/aiup-status.mjs" }
+          { "type": "command", "command": "node .claude/scripts/aiup-status/aiup-status.mjs" }
         ]
       }
     ]

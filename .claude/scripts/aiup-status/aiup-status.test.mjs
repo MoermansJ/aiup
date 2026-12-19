@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const scriptPath = join(here, "aiup-status.mjs");
-const templatesDir = join(here, "..", "skills", "aiup-feature", "templates");
+const templatesDir = join(here, "..", "..", "skills", "aiup-feature", "templates");
 const docNames = ["requirements", "use-cases", "test-scenarios"];
 
 function makeFixture() {
