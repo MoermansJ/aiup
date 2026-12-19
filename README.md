@@ -14,4 +14,4 @@ A lightweight AIUP routine template: a feature skill, a status hook, and referen
    - `docs/<feature>/test-scenarios.md`
 4. Approve each document yourself by changing its front matter `status: draft` to `status: approved` — the agent never approves its own work, unless explicitly instructed by the reviewer.
 5. Once all three are approved, the agent implements one layer at a time (contract, service, persistence, presentation), stopping for review after each layer, then sets all three documents to `finished` once the scenarios pass.
-6. A hook (`.claude/scripts/aiup-status/aiup-status.mjs`, registered in `.claude/settings.json`) reruns on every message and reports the current status, the next step, and any structural warnings, so the agent can't drift from the routine over a long conversation.
+6. A hook (`.claude/hooks/aiup-status/aiup-status.mjs`, registered in `.claude/settings.json`) reruns on every message and reports the current status, the next step, and any structural warnings, so the agent can't drift from the routine over a long conversation.
