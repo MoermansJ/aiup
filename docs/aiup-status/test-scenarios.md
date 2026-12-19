@@ -1,6 +1,6 @@
 ---
 feature: aiup-status
-status: draft
+status: approved
 ---
 
 # Test scenarios: AIUP status hook
