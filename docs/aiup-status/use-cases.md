@@ -1,6 +1,6 @@
 ---
 feature: aiup-status
-status: draft
+status: approved
 ---
 
 # Use cases: AIUP status hook
@@ -126,4 +126,4 @@ FR-007
 
 ## Open questions
 
-- [ ] Business rule IDs (BR-001...) are numbered globally across this document rather than restarting per use case. Is that the convention to keep for every feature's use-cases.md, or should numbering restart at BR-001 within each UC?
+- [x] Business rule IDs (BR-001...) are numbered globally across this document rather than restarting per use case. Is that the convention to keep for every feature's use-cases.md, or should numbering restart at BR-001 within each UC? — Global numbering, confirmed as the convention.
