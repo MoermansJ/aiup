@@ -72,4 +72,4 @@ Rationale: the routine's logic (what counts as "open," what the next step is) de
 
 ## Open questions
 
-- [ ] Should the same check also run on a Stop hook, so drift within a single long turn (many tool calls between user messages) is caught before the turn ends, not just at the start of the next one?
+- [x] Should the same check also run on a Stop hook, so drift within a single long turn (many tool calls between user messages) is caught before the turn ends, not just at the start of the next one? — No. UserPromptSubmit alone is in scope for this feature.
