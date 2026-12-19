@@ -49,10 +49,20 @@ function runStatus(cwd) {
   return execFileSync("node", [scriptPath], { cwd, encoding: "utf8" }).trim();
 }
 
-test("no docs/ directory at all reports no open feature", () => {
+test("a missing docs/ directory reports a distinct warning, not the idle message", () => {
   const dir = makeFixture();
   const out = runStatus(dir);
+  assert.match(out, /WARNING: docs\/ does not exist/);
+  assert.doesNotMatch(out, /No open feature/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("an empty-but-present docs/ directory reports the plain idle message", () => {
+  const dir = makeFixture();
+  mkdirSync(join(dir, "docs"));
+  const out = runStatus(dir);
   assert.match(out, /No open feature/);
+  assert.doesNotMatch(out, /WARNING: docs\/ does not exist/);
   rmSync(dir, { recursive: true, force: true });
 });
 

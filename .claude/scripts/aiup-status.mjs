@@ -52,9 +52,14 @@ const next = (feature, s) => {
   return "Implement until the scenarios pass, then set all three documents to finished.";
 };
 
-const features = existsSync("docs")
-  ? readdirSync("docs").filter((f) => statSync(`docs/${f}`).isDirectory())
-  : [];
+if (!existsSync("docs")) {
+  console.log(
+    "AIUP routine. WARNING: docs/ does not exist in this working directory. If a feature should be in progress, check that the session is in the right folder. To start one, create docs/<feature>/ and begin with requirements.md."
+  );
+  process.exit(0);
+}
+
+const features = readdirSync("docs").filter((f) => statSync(`docs/${f}`).isDirectory());
 
 const open = features
   .map((f) => ({
