@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, cpSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,7 +33,7 @@ function runHook(projectDir, filePath) {
   });
 }
 
-test("skips a non-.ts file silently", () => {
+test("skips a non-.ts file silently, regardless of its content", () => {
   const dir = makeFixture();
   const file = writeSource(dir, "notes.md", "// looks like a comment but isn't TS");
   const out = runHook(dir, file);
@@ -49,7 +49,7 @@ test("skips a .ts file silently when sgconfig.yml is missing", () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("passes a clean .ts file with no comments", () => {
+test("passes a .ts file silently when the configured rules find nothing", () => {
   const dir = makeFixture();
   const file = writeSource(dir, "clean.ts", "export const x = 1;\n");
   const out = runHook(dir, file);
@@ -57,12 +57,12 @@ test("passes a clean .ts file with no comments", () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test("flags a .ts file containing a comment, in the same turn", () => {
+test("surfaces a configured rule's findings via stderr + exit 2, in the same turn", () => {
   const dir = makeFixture();
   const file = writeSource(dir, "sample.ts", "// a line comment\nexport const x = 1;\n");
   assert.throws(() => runHook(dir, file), (error) => {
     assert.equal(error.status, 2);
-    assert.match(error.stderr, /no-comments/);
+    assert.ok(error.stderr.startsWith(`ast-grep findings for ${file}:`));
     return true;
   });
   rmSync(dir, { recursive: true, force: true });
